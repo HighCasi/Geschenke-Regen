@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -30,11 +30,11 @@
       margin: 0;
       padding: 0;
       width: 100vw;
+      height: 100%;
       height: 100dvh;
       overflow: hidden;
       background: #091326;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      touch-action: none;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     #game-wrapper {
@@ -55,6 +55,8 @@
       width: 100%;
       height: 100%;
       touch-action: none;
+      position: relative;
+      z-index: 1;
     }
 
     /* Top HUD */
@@ -68,7 +70,7 @@
       flex-direction: column;
       gap: 6px;
       pointer-events: none;
-      z-index: 10;
+      z-index: 15;
     }
 
     .hud-row {
@@ -79,9 +81,7 @@
     }
 
     .hud-pill {
-      background: rgba(11, 22, 43, 0.86);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(11, 22, 43, 0.88);
       border: 1.5px solid rgba(255, 209, 102, 0.45);
       border-radius: 999px;
       padding: 5px 11px;
@@ -125,14 +125,13 @@
       height: 38px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 209, 102, 0.55);
-      background: rgba(14, 28, 54, 0.9);
+      background: rgba(14, 28, 54, 0.92);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      transition: transform 0.12s ease, background 0.15s ease;
       touch-action: manipulation;
     }
 
@@ -143,7 +142,7 @@
 
     .stage-banner {
       align-self: center;
-      background: linear-gradient(90deg, rgba(153, 27, 27, 0.88), rgba(185, 28, 28, 0.94), rgba(153, 27, 27, 0.88));
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.9), rgba(185, 28, 28, 0.95), rgba(153, 27, 27, 0.9));
       border: 1px solid rgba(255, 209, 102, 0.65);
       color: #fef3c7;
       font-size: 0.76rem;
@@ -220,19 +219,18 @@
       to { transform: scale(1.07); }
     }
 
-    /* Overlays */
+    /* Overlays: High z-index and explicit pointer-events so buttons are never blocked */
     .overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 35%, rgba(15, 28, 56, 0.84), rgba(6, 12, 26, 0.95));
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: radial-gradient(circle at 50% 35%, rgba(15, 28, 56, 0.88), rgba(6, 12, 26, 0.96));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: calc(var(--safe-top) + 10px) 14px calc(var(--safe-bottom) + 10px);
-      z-index: 25;
+      z-index: 30;
+      pointer-events: auto;
       text-align: center;
       overflow-y: auto;
       touch-action: pan-y;
@@ -247,14 +245,16 @@
     .card {
       width: 100%;
       max-width: 410px;
+      max-height: 92%;
       max-height: 92dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(20, 36, 68, 0.97) 0%, rgba(11, 20, 40, 0.99) 100%);
-      border: 2px solid rgba(255, 209, 102, 0.68);
+      background: linear-gradient(180deg, rgba(20, 36, 68, 0.98) 0%, rgba(11, 20, 40, 0.99) 100%);
+      border: 2px solid rgba(255, 209, 102, 0.72);
       border-radius: 24px;
       padding: 15px 15px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       color: #f8fafc;
+      pointer-events: auto;
     }
 
     .location-tag {
@@ -273,8 +273,8 @@
     h1.game-title {
       font-family: Georgia, 'Times New Roman', serif;
       font-weight: 800;
-      font-size: 1.68rem;
-      line-height: 1.12;
+      font-size: 1.66rem;
+      line-height: 1.13;
       margin: 2px 0 6px;
       color: #fff;
       text-shadow: 0 3px 12px rgba(239, 68, 68, 0.55), 0 2px 0 #7f1d1d;
@@ -282,8 +282,8 @@
 
     .portrait-showcase {
       position: relative;
-      width: 128px;
-      height: 128px;
+      width: 126px;
+      height: 126px;
       margin: 4px auto 8px;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 35%, #274478 0%, #101e3b 78%, #091326 100%);
@@ -300,9 +300,9 @@
 
     .subtitle {
       font-size: 0.8rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.38;
-      margin: 0 0 8px;
+      margin: 0 0 9px;
     }
 
     .legend-grid {
@@ -354,8 +354,8 @@
       cursor: pointer;
       box-shadow: 0 5px 0 #7f1d1d, 0 10px 22px rgba(185, 28, 28, 0.5);
       border-top: 1.5px solid rgba(255, 255, 255, 0.4);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
       touch-action: manipulation;
+      pointer-events: auto;
     }
 
     .primary-btn:active {
@@ -376,6 +376,7 @@
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
+      pointer-events: auto;
     }
 
     .secondary-btn:active {
@@ -384,7 +385,7 @@
 
     /* Top 10 Highscore Leaderboard */
     .leaderboard-box {
-      background: rgba(6, 13, 28, 0.68);
+      background: rgba(6, 13, 28, 0.72);
       border: 1px solid rgba(255, 209, 102, 0.35);
       border-radius: 16px;
       padding: 8px 10px;
@@ -536,14 +537,14 @@
       bottom: calc(var(--safe-bottom) + 12px);
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(11, 22, 43, 0.85);
+      background: rgba(11, 22, 43, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.24);
       color: #e2e8f0;
       font-size: 0.76rem;
       padding: 6px 14px;
       border-radius: 999px;
       pointer-events: none;
-      z-index: 9;
+      z-index: 14;
       opacity: 0;
       transition: opacity 0.4s ease;
       white-space: nowrap;
@@ -572,7 +573,7 @@
         </div>
 
         <div class="hud-controls">
-          <button type="button" class="icon-btn" id="sound-btn" aria-label="Ton an/aus" title="Ton an/aus">
+          <button type="button" class="icon-btn" id="soundBtn" onclick="window.toggleGameSound()" aria-label="Ton an/aus" title="Ton an/aus">
             <svg id="sound-icon-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -584,7 +585,7 @@
               <line x1="17" y1="9" x2="23" y2="15"></line>
             </svg>
           </button>
-          <button type="button" class="icon-btn" id="pause-btn" aria-label="Pause" title="Pause">
+          <button type="button" class="icon-btn" id="pauseBtn" onclick="window.toggleGamePause()" aria-label="Pause" title="Pause">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <rect x="6" y="4" width="4" height="16" rx="1.5"></rect>
               <rect x="14" y="4" width="4" height="16" rx="1.5"></rect>
@@ -607,8 +608,8 @@
 
     <div id="touch-guide">👈 Finger ziehen oder links/rechts tippen 👉</div>
 
-    <!-- START OVERLAY -->
-    <div class="overlay" id="start-overlay">
+    <!-- START SCREEN -->
+    <div class="overlay" id="startScreen">
       <div class="card">
         <h1 class="game-title">Eulenbaby und der Geschenke-Regen</h1>
 
@@ -617,7 +618,7 @@
         </div>
 
         <p class="subtitle">
-          Hilf dem Weihnachtsmädchen Eulenbaby vor der <strong>St.-Clemens-Kirche</strong> in Kaldenkirchen beim Geschenke-Fangen! Verpasst du 3 Geschenke, lacht dich <strong>Frechdachs Casi</strong> aus. Weiche Bomben aus und schnapp dir Blitz-, Klon- &amp; Zeitlupen-Power!
+          Hilf dem Weihnachtsmädchen Eulenbaby vor der <strong>St.-Clemens-Kirche</strong> in Kaldenkirchen beim Geschenke-Fangen! Weiche Bomben aus, schnapp dir Power-Ups und pass auf, dass dir kein Geschenk herunterfällt – sonst lacht dich <strong>Frechdachs Casi</strong> gnadenlos aus!
         </p>
 
         <div class="legend-grid">
@@ -627,7 +628,7 @@
           </div>
           <div class="legend-item">
             <span class="legend-icon">⏳</span>
-            <div>Zeitlupe, Blitz &amp; Klon<span class="legend-pts">5s Zeitlupe, Turbo &amp; Klon!</span></div>
+            <div>Zeitlupe, Blitz &amp; Klon<span class="legend-pts">5s Zeitlupe, 7s Blitz, 9s Klon!</span></div>
           </div>
           <div class="legend-item">
             <span class="legend-icon">💣</span>
@@ -644,23 +645,23 @@
           <ol class="leaderboard-list" id="start-leaderboard"></ol>
         </div>
 
-        <button type="button" class="primary-btn" id="start-btn">🎄 Spiel starten</button>
+        <button type="button" class="primary-btn" id="startBtn" onclick="window.startNewGame()">🎄 Spiel starten</button>
       </div>
     </div>
 
-    <!-- PAUSE OVERLAY -->
-    <div class="overlay hidden" id="pause-overlay">
+    <!-- PAUSE SCREEN -->
+    <div class="overlay hidden" id="pauseScreen">
       <div class="card">
         <div class="location-tag">⏸️ Spiel pausiert</div>
         <h1 class="game-title" style="font-size: 1.85rem;">Kurze Verschnaufpause</h1>
         <p class="subtitle">Am Ortseingang von Kaldenkirchen rieselt leise der Schnee...</p>
-        <button type="button" class="primary-btn" id="resume-btn">▶️ Weiterspielen</button>
-        <button type="button" class="secondary-btn" id="restart-pause-btn">🔄 Neu starten</button>
+        <button type="button" class="primary-btn" id="resumeBtn" onclick="window.resumeGame()">▶️ Weiterspielen</button>
+        <button type="button" class="secondary-btn" id="restartPauseBtn" onclick="window.startNewGame()">🔄 Neu starten</button>
       </div>
     </div>
 
-    <!-- GAME OVER OVERLAY -->
-    <div class="overlay hidden" id="gameover-overlay">
+    <!-- GAME OVER SCREEN -->
+    <div class="overlay hidden" id="gameOverScreen">
       <div class="card">
         <div class="location-tag" id="gameover-tag">😂 3 Geschenke verpasst!</div>
         <h1 class="game-title" style="font-size: 1.75rem;">Ausgelacht in Kaldenkirchen!</h1>
@@ -690,7 +691,7 @@
               autocapitalize="characters"
               spellcheck="false"
             />
-            <button type="button" class="save-name-btn" id="save-name-btn">✅ OK</button>
+            <button type="button" class="save-name-btn" id="saveNameBtn" onclick="window.saveTop10Score()">✅ OK</button>
           </div>
         </div>
 
@@ -699,7 +700,7 @@
           <ol class="leaderboard-list" id="gameover-leaderboard"></ol>
         </div>
 
-        <button type="button" class="primary-btn" id="restart-btn">🎁 Nochmal spielen</button>
+        <button type="button" class="primary-btn" id="restartBtn" onclick="window.startNewGame()">🎁 Nochmal spielen</button>
       </div>
     </div>
   </div>
@@ -708,24 +709,25 @@
     (function () {
       'use strict';
 
-      var UI_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+      var UI_FONT = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
       // ==========================================
-      // 1. SAFE DRAWING HELPERS
+      // 1. COMPATIBLE DRAWING HELPERS (NO NATIVE roundRect)
       // ==========================================
-      function drawRoundedRect(c, x, y, w, h, r) {
+      function roundRectPath(c, x, y, w, h, r) {
         var radius = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        if (radius < 0) radius = 0;
         c.beginPath();
-        if (typeof c.roundRect === 'function') {
-          c.roundRect(x, y, w, h, radius);
-        } else {
-          c.moveTo(x + radius, y);
-          c.arcTo(x + w, y, x + w, y + h, radius);
-          c.arcTo(x + w, y + h, x, y + h, radius);
-          c.arcTo(x, y + h, x, y, radius);
-          c.arcTo(x, y, x + w, y, radius);
-          c.closePath();
-        }
+        c.moveTo(x + radius, y);
+        c.lineTo(x + w - radius, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + radius);
+        c.lineTo(x + w, y + h - radius);
+        c.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        c.lineTo(x + radius, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - radius);
+        c.lineTo(x, y + radius);
+        c.quadraticCurveTo(x, y, x + radius, y);
+        c.closePath();
       }
 
       function drawStarShape(c, cx, cy, spikes, outerR, innerR, color) {
@@ -862,17 +864,17 @@
 
         // Bodice
         c.fillStyle = '#b91c1c';
-        drawRoundedRect(c, -25, -116, 50, 36, 12);
+        roundRectPath(c, -25, -116, 50, 36, 12);
         c.fill();
 
         // Fluffy white plush bottom hem
         c.fillStyle = '#f8fafc';
-        drawRoundedRect(c, -60, -31, 120, 15, 7.5);
+        roundRectPath(c, -60, -31, 120, 15, 7.5);
         c.fill();
 
         // Vertical white plush trim + 4 black buttons
         c.fillStyle = '#ffffff';
-        drawRoundedRect(c, -8, -110, 16, 81, 5);
+        roundRectPath(c, -8, -110, 16, 81, 5);
         c.fill();
 
         c.fillStyle = '#1e293b';
@@ -904,11 +906,11 @@
           c.translate(side * 26, -105);
           c.rotate(side * 0.28);
           c.fillStyle = '#991b1b';
-          drawRoundedRect(c, -6.5, 0, 13, 33, 6.5);
+          roundRectPath(c, -6.5, 0, 13, 33, 6.5);
           c.fill();
 
           c.fillStyle = '#ffffff';
-          drawRoundedRect(c, -8.5, 27, 17, 9.5, 4.5);
+          roundRectPath(c, -8.5, 27, 17, 9.5, 4.5);
           c.fill();
 
           c.fillStyle = '#fed7aa';
@@ -1027,7 +1029,7 @@
 
         // White plush hat trim
         c.fillStyle = '#ffffff';
-        drawRoundedRect(c, -41, headY - 36, 82, 16, 8);
+        roundRectPath(c, -41, headY - 36, 82, 16, 8);
         c.fill();
 
         // Fluffy white pom-pom
@@ -1042,7 +1044,7 @@
       // ==========================================
       // 3. SAFE TOP-10 HIGHSCORE STORAGE (GITHUB PAGES & SANDBOX SAFE)
       // ==========================================
-      var STORAGE_KEY = 'kaldenkirchen_top10_highscores_v4';
+      var STORAGE_KEY = 'kaldenkirchen_top10_highscores_v5';
 
       var DEFAULT_HIGHSCORES = [
         { name: 'KALD', score: 1450 },
@@ -1083,8 +1085,10 @@
           }
           return parsed
             .map(function (entry) {
+              var rawName = entry && entry.name ? String(entry.name) : 'GAST';
+              var clean = rawName.toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, '').slice(0, 4) || 'GAST';
               return {
-                name: String((entry && entry.name) || 'GAST').toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, '').slice(0, 4) || 'GAST',
+                name: clean,
                 score: Number(entry && entry.score) || 0
               };
             })
@@ -1102,7 +1106,7 @@
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sorted));
           }
         } catch (e) {
-          // Ignore storage quota or SecurityError on sandboxed iframes
+          // In-memory fallback if storage is blocked
         }
         return sorted;
       }
@@ -1152,7 +1156,10 @@
             }
           }
           if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(function () {});
+            var res = this.ctx.resume();
+            if (res && typeof res.catch === 'function') {
+              res.catch(function () {});
+            }
           }
         } catch (e) {
           this.ctx = null;
@@ -1525,7 +1532,7 @@
         c.lineTo(cx + clockR * 0.45, clockY + clockR * 0.35);
         c.stroke();
 
-        // Pointed Belfry Louvers & Rose/Lancet Window
+        // Pointed Belfry Louvers & Lancet Window
         var belfryY = h * 0.455;
         var louverW = towerW * 0.22;
         var louverH = h * 0.072;
@@ -1668,7 +1675,7 @@
             c.fillStyle = (r + Math.floor(sx / stoneW)) % 3 === 0
               ? 'rgba(148, 163, 184, 0.22)'
               : 'rgba(15, 23, 42, 0.38)';
-            drawRoundedRect(c, sx, y, stoneW, stoneH, 2.5);
+            roundRectPath(c, sx, y, stoneW, stoneH, 2.5);
             c.fill();
           }
         }
@@ -1693,13 +1700,13 @@
         c.shadowColor = 'rgba(0, 0, 0, 0.45)';
         c.shadowBlur = 6;
         c.fillStyle = '#facc15';
-        drawRoundedRect(c, x - signW / 2, signTop, signW, signH, 5);
+        roundRectPath(c, x - signW / 2, signTop, signW, signH, 5);
         c.fill();
         c.shadowBlur = 0;
 
         c.strokeStyle = '#0f172a';
         c.lineWidth = 2.2;
-        drawRoundedRect(c, x - signW / 2 + 2.5, signTop + 2.5, signW - 5, signH - 5, 3.5);
+        roundRectPath(c, x - signW / 2 + 2.5, signTop + 2.5, signW - 5, signH - 5, 3.5);
         c.stroke();
 
         c.fillStyle = '#0f172a';
@@ -1980,8 +1987,8 @@
         var bw = Math.min(W - 24, Math.max(96, Math.ceil(maxLineWidth + padX * 2)));
         var bh = Math.ceil(wrappedLines.length * lineHeight + padY * 2);
 
-        var safeTopMargin = opts.safeTop !== undefined ? opts.safeTop : 54;
-        var safeBottomMargin = opts.safeBottom !== undefined ? opts.safeBottom : 16;
+        var safeTopMargin = typeof opts.safeTop === 'number' ? opts.safeTop : 54;
+        var safeBottomMargin = typeof opts.safeBottom === 'number' ? opts.safeBottom : 16;
         var bx = Math.max(12, Math.min(W - bw - 12, anchorX - bw / 2));
 
         var by = tailSide === 'top' ? anchorY + 12 : anchorY - bh - 12;
@@ -1993,13 +2000,13 @@
         c.shadowColor = 'rgba(0, 0, 0, 0.42)';
         c.shadowBlur = 10;
         c.fillStyle = bgColor;
-        drawRoundedRect(c, bx, by, bw, bh, radius);
+        roundRectPath(c, bx, by, bw, bh, radius);
         c.fill();
         c.shadowBlur = 0;
 
         c.strokeStyle = borderColor;
         c.lineWidth = borderWidth;
-        drawRoundedRect(c, bx, by, bw, bh, radius);
+        roundRectPath(c, bx, by, bw, bh, radius);
         c.stroke();
 
         if (tailSide !== 'none') {
@@ -2156,17 +2163,17 @@
 
         // Bodice
         c.fillStyle = '#b91c1c';
-        drawRoundedRect(c, -13, -60, 26, 18, 6);
+        roundRectPath(c, -13, -60, 26, 18, 6);
         c.fill();
 
         // Fluffy white plush bottom hem
         c.fillStyle = '#f8fafc';
-        drawRoundedRect(c, -30, -17, 60, 8, 4);
+        roundRectPath(c, -30, -17, 60, 8, 4);
         c.fill();
 
         // Vertical white plush trim + black buttons
         c.fillStyle = '#ffffff';
-        drawRoundedRect(c, -4.5, -56, 9, 41, 3);
+        roundRectPath(c, -4.5, -56, 9, 41, 3);
         c.fill();
 
         c.fillStyle = '#1e293b';
@@ -2196,11 +2203,11 @@
           c.translate(side * 14, -54);
           c.rotate(side * (Math.PI * 0.34 + armRaise));
           c.fillStyle = '#991b1b';
-          drawRoundedRect(c, -3.5, 0, 7, 17, 3.5);
+          roundRectPath(c, -3.5, 0, 7, 17, 3.5);
           c.fill();
 
           c.fillStyle = '#ffffff';
-          drawRoundedRect(c, -4.5, 14, 9, 5, 2.5);
+          roundRectPath(c, -4.5, 14, 9, 5, 2.5);
           c.fill();
 
           c.fillStyle = '#fed7aa';
@@ -2300,7 +2307,7 @@
         c.fill();
 
         c.fillStyle = '#ffffff';
-        drawRoundedRect(c, -21, headY - 19, 42, 8, 4);
+        roundRectPath(c, -21, headY - 19, 42, 8, 4);
         c.fill();
 
         c.fillStyle = '#f8fafc';
@@ -2567,7 +2574,7 @@
 
         // Black zip-hoodie torso
         c.fillStyle = '#18181b';
-        drawRoundedRect(c, -14, -48, 28, 26, 7);
+        roundRectPath(c, -14, -48, 28, 26, 7);
         c.fill();
 
         // Silver zipper
@@ -2583,7 +2590,7 @@
         c.translate(dir * 13, -44);
         c.rotate(isLaughing ? -dir * 0.45 : dir * 0.3);
         c.fillStyle = '#18181b';
-        drawRoundedRect(c, -3.5, 0, 7, 16, 3.5);
+        roundRectPath(c, -3.5, 0, 7, 16, 3.5);
         c.fill();
         c.fillStyle = '#fed7aa';
         c.beginPath();
@@ -2680,7 +2687,7 @@
         var cy = Math.max(H * 0.56, 230 + headR) + laughBounce;
 
         c.save();
-        c.fillStyle = 'rgba(6, 12, 26, 0.55)';
+        c.fillStyle = 'rgba(6, 12, 26, 0.58)';
         c.fillRect(0, 0, W, H);
 
         c.translate(cx, cy);
@@ -2761,7 +2768,7 @@
         c.fill();
 
         c.fillStyle = '#ffffff';
-        drawRoundedRect(c, -headR * 0.34, headR * 0.31, headR * 0.68, headR * 0.11, 4);
+        roundRectPath(c, -headR * 0.34, headR * 0.31, headR * 0.68, headR * 0.11, 4);
         c.fill();
 
         // Nose
@@ -2863,12 +2870,12 @@
           c.fillStyle = 'rgba(11, 22, 43, 0.88)';
           c.strokeStyle = 'rgba(255, 209, 102, 0.65)';
           c.lineWidth = 1.5;
-          drawRoundedRect(c, barX, barY, barW, barH, 999);
+          roundRectPath(c, barX, barY, barW, barH, 999);
           c.fill();
           c.stroke();
 
           c.fillStyle = 'rgba(250, 204, 21, 0.34)';
-          drawRoundedRect(c, barX + 2, barY + 2, (barW - 4) * progress, barH - 4, 999);
+          roundRectPath(c, barX + 2, barY + 2, (barW - 4) * progress, barH - 4, 999);
           c.fill();
 
           c.fillStyle = '#fef3c7';
@@ -2991,7 +2998,7 @@
         });
 
         c.fillStyle = '#dc2626';
-        drawRoundedRect(c, -12, -53, 24, 6, 3);
+        roundRectPath(c, -12, -53, 24, 6, 3);
         c.fill();
         c.fillRect(4, -50, 5.5, 14);
         c.fillStyle = '#fde047';
@@ -3010,19 +3017,4 @@
 
         c.fillStyle = '#ffffff';
         c.beginPath();
-        c.arc(0, -61, 11, 0, Math.PI * 2);
-        c.fill();
-
-        c.fillStyle = '#0f172a';
-        c.beginPath();
-        c.arc(-4, -64, 1.7, 0, Math.PI * 2);
-        c.fill();
-        if (wink) {
-          c.strokeStyle = '#0f172a';
-          c.lineWidth = 1.6;
-          c.beginPath();
-          c.arc(4, -64, 2.2, 0, Math.PI);
-          c.stroke();
-        } else {
-          c.beginPath();
-          c.arc(4, -64, 1.7, 0, Mat
+        c.arc(0, -61, 11, 0, Math.PI * 
